@@ -29,20 +29,6 @@ SMTP_FROM_NAME
 
 Also check backend logs through `scripts/prod-ops.sh logs .env.production`.
 
-## Capture Analyze Returns 503
-
-`CAPTURE_ANALYZE_ENABLED=false` disables the endpoint. Enable it explicitly when capture analysis should be available.
-
-## Capture Analyze Returns 502
-
-The backend could not reach the OCR service. Check:
-
-```text
-CAPTURE_OCR_URL
-capture-ocr service status
-http://localhost:8090/health
-```
-
 ## CSV Import Fails
 
 Use headers documented in [CSV import/export](csv-import-export.md). Required application fields are `job_title` and `company_name`; date fields must use `YYYY-MM-DD`.

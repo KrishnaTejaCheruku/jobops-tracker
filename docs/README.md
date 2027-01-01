@@ -6,8 +6,6 @@ This index links to repository Markdown guides. There is no separate docs site i
 
 - [Product guide](product-guide.md)
 - [CSV import/export](csv-import-export.md)
-- [Browser extension](browser-extension.md)
-- [Browser extension publishing](browser-extension-publishing.md)
 - [Troubleshooting](troubleshooting.md)
 
 ## Developer Guides
@@ -22,7 +20,6 @@ This index links to repository Markdown guides. There is no separate docs site i
 
 - [Architecture](architecture.md)
 - [Database model](database-model.md)
-- [OCR capture service](ocr-capture-service.md)
 - [API design notes](api-design.md)
 
 ## Operations

@@ -90,45 +90,6 @@ Response:
 
 Deletes the server-side session and clears the cookie.
 
-### `POST /capture/analyze`
-
-Accepts JSON capture data and forwards it to the OCR service when capture analysis is enabled.
-
-Request:
-
-```json
-{
-  "url": "https://company.example/jobs/123",
-  "title": "DevOps Engineer",
-  "selected_text": "",
-  "dom_text": "Visible job text",
-  "screenshot_base64": "data:image/png;base64,..."
-}
-```
-
-Response:
-
-```json
-{
-  "job_title": "DevOps Engineer",
-  "company_name": "Example GmbH",
-  "source": "Company Website",
-  "job_url": "https://company.example/jobs/123",
-  "location": "Hamburg, Germany",
-  "work_mode": "Hybrid",
-  "status": "Saved",
-  "priority": "Medium",
-  "salary_range": "",
-  "notes": "Extracted from screenshot. Please review before saving.",
-  "confidence": {
-    "job_title": 0.8,
-    "company_name": 0.7,
-    "location": 0.6
-  }
-}
-```
-
-The analyze endpoint does not save applications.
 
 ## Authenticated Endpoints
 

@@ -17,7 +17,6 @@ Spreadsheet-based job tracking becomes hard to maintain when applications, follo
 - Dashboard analytics.
 - CSV import/export with duplicate handling.
 - Light/dark theme support.
-- Browser extension and OCR-assisted capture with review before save.
 
 ## Architecture
 
@@ -26,8 +25,6 @@ The application is split into:
 - React/Vite frontend.
 - Go/Gin backend API.
 - PostgreSQL database.
-- Python/FastAPI OCR service.
-- Manifest V3 browser extension.
 - Caddy reverse proxy.
 - Docker Compose production runtime.
 
@@ -62,7 +59,6 @@ Operational support includes:
 - SMTP email header safety tests.
 - No production secrets in Git.
 - Immutable backend/frontend image tag deployment instead of `latest`.
-- Review-before-save capture workflow.
 
 ## Current Live Surface
 
@@ -77,7 +73,6 @@ The repository documents production Compose and Caddy deployment for those domai
 
 ## Next Improvements
 
-- Add an OCR image publishing workflow if pinned OCR images are required.
 - Add production monitoring screenshots.
 - Add Alertmanager wiring if external alert delivery is needed.
 - Add CV file upload and reminder notifications.

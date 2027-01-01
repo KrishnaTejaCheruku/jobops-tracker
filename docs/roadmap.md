@@ -26,13 +26,9 @@ This roadmap reflects the current repository state.
 - OpenTofu Hetzner scaffold.
 - Prometheus-compatible backend `/metrics` endpoint.
 - Optional local Prometheus/Grafana monitoring stack.
-- Browser extension packaging for Chrome, Edge, and Firefox.
-- OCR-assisted capture service.
-- Review-before-save capture flow.
 
 ## Next
 
-- Add OCR image publishing if production should use a pinned remote OCR image.
 - Add production monitoring screenshots.
 - Add Alertmanager wiring if external alert delivery is needed.
 - Add optional cron/systemd timer documentation for `scripts/prod-maintenance.sh`.

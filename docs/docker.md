@@ -8,7 +8,6 @@ Services:
 
 - `postgres`
 - `backend`
-- `capture-ocr`
 - `frontend`
 
 Start:
@@ -31,7 +30,6 @@ Services:
 
 - `postgres`
 - `backend`
-- `capture-ocr`
 - `frontend`
 - `caddy`
 
@@ -63,10 +61,4 @@ Frontend production Dockerfile:
 apps/frontend/Dockerfile.prod
 ```
 
-OCR Dockerfile:
-
-```text
-apps/capture-ocr-service/Dockerfile
-```
-
-The release workflow publishes backend and frontend images. It does not currently publish OCR images.
+The release workflow publishes backend and frontend images.

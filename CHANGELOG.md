@@ -4,6 +4,7 @@ This changelog is based on repository tags and recent Git history. It does not i
 
 ## Unreleased
 
+- Remove the browser extension, the OCR service, and job capture.
 - Finish landing-page Product, Features, Security, and Docs sections.
 - Complete repository documentation index and core guides.
 

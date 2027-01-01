@@ -78,15 +78,3 @@ Analytics include totals, active and closed counts, status/source/work-mode/prio
 The app exports user applications as CSV. CSV import creates new rows, updates detected duplicates, skips identical rows, and reports row-level errors.
 
 See [CSV import/export](csv-import-export.md).
-
-## Capture Workflow
-
-Capture options:
-
-- Paste a job URL manually and review before saving.
-- Import CSV data.
-- Use the browser extension to capture the visible page, selected text, visible DOM text, and screenshot.
-
-The browser extension sends the capture to `POST /capture/analyze`. The backend forwards it to the OCR service and returns normalized fields. The frontend opens a review modal before saving.
-
-OCR-assisted capture is not a fully automatic database write. Users must review and save.

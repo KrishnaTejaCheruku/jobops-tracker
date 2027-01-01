@@ -32,8 +32,6 @@ ghcr.io/krishnatejacheruku/jobops-tracker-backend:<tag>
 ghcr.io/krishnatejacheruku/jobops-tracker-frontend:<tag>
 ```
 
-The workflow does not currently publish a capture OCR image. Use `JOBOPS_DEPLOY_MODE=build` when production should build all services from source, or add an OCR image publishing workflow before relying on a remote OCR image tag.
-
 ## Manual Release Candidate
 
 Use reviewed tags only when creating a deploy candidate:

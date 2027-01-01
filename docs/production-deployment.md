@@ -10,7 +10,6 @@ Production Compose includes:
 
 - PostgreSQL.
 - Go backend.
-- Python capture OCR service.
 - React production frontend.
 - Caddy reverse proxy.
 
@@ -33,17 +32,9 @@ CORS_ALLOWED_ORIGINS=https://jobops.me,https://www.jobops.me
 JOBOPS_SITE_ADDRESS=jobops.me, www.jobops.me
 ```
 
-Capture settings:
-
-```text
-CAPTURE_ANALYZE_ENABLED=true
-CAPTURE_OCR_URL=http://capture-ocr:8090
-CAPTURE_MAX_BYTES=6000000
-```
-
 ## Pinned Images
 
-The release workflow publishes backend and frontend images to GHCR for `v*` tags. The current workflow does not publish a capture OCR image.
+The release workflow publishes backend and frontend images to GHCR for `v*` tags.
 
 Pinned-image mode requires explicit backend and frontend image tags:
 
@@ -53,7 +44,7 @@ BACKEND_IMAGE=ghcr.io/krishnatejacheruku/jobops-tracker-backend:vX.Y.Z
 FRONTEND_IMAGE=ghcr.io/krishnatejacheruku/jobops-tracker-frontend:vX.Y.Z
 ```
 
-Use build mode when building all services, including OCR, from checked-out source:
+Use build mode when building all services from checked-out source:
 
 ```text
 JOBOPS_DEPLOY_MODE=build

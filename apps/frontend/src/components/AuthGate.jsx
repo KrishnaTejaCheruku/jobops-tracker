@@ -397,8 +397,8 @@ export default function AuthGate({ children }) {
                 <p>Record follow-up dates and surface overdue, due-today, and upcoming actions.</p>
               </article>
               <article>
-                <strong>Capture and review</strong>
-                <p>Use CSV import, manual URL capture, or the browser extension with OCR-assisted extraction before saving.</p>
+                <strong>Import and export</strong>
+                <p>Bring existing applications in from CSV with duplicate detection, and export your data at any time.</p>
               </article>
             </div>
           </section>
@@ -409,7 +409,7 @@ export default function AuthGate({ children }) {
               <h2>Implemented features from the current repository.</h2>
               <p>
                 The public landing page lists only behavior backed by the current
-                frontend, backend, extension, OCR service, and tests.
+                frontend, backend, and tests.
               </p>
             </div>
 
@@ -423,8 +423,6 @@ export default function AuthGate({ children }) {
                 "Dashboard analytics and responsive pipeline views",
                 "CSV import/export with duplicate handling",
                 "Dark/light mode",
-                "Browser extension capture",
-                "OCR-assisted extraction with review before save",
               ].map((feature) => (
                 <article key={feature}>
                   <span aria-hidden="true">OK</span>
@@ -440,7 +438,7 @@ export default function AuthGate({ children }) {
               <h2>Tools and Technologies Used to Build JobOps.</h2>
               <p>
                 The stack combines a focused React frontend, Go API, PostgreSQL
-                data layer, OCR service, browser extension, and automated tests.
+                data layer, and automated tests.
               </p>
             </div>
 
@@ -454,12 +452,12 @@ export default function AuthGate({ children }) {
                 <p>Go, Gin, PostgreSQL migrations, session handling, and API validation.</p>
               </article>
               <article>
-                <h3>Capture</h3>
-                <p>Manifest V3 browser extension plus a Python OCR extraction service.</p>
+                <h3>Infrastructure</h3>
+                <p>Docker Compose, Caddy, and infrastructure as code with OpenTofu and Ansible.</p>
               </article>
               <article>
                 <h3>Quality</h3>
-                <p>Unit tests, integration checks, extension validation, and CI workflows.</p>
+                <p>Unit tests, integration checks, and CI workflows.</p>
               </article>
             </div>
           </section>
@@ -484,12 +482,8 @@ export default function AuthGate({ children }) {
                 <p>Protected application, CV, dashboard, and CSV endpoints use the authenticated user ID for repository queries.</p>
               </article>
               <article>
-                <strong>Capture safeguards</strong>
-                <p>The analyze endpoint is size-limited JSON, OCR extraction does not automatically write to the database, and users review captured fields before saving.</p>
-              </article>
-              <article>
                 <strong>Repository checks</strong>
-                <p>CI runs backend tests, frontend build and Cypress checks, extension validation, and focused regression coverage for security-sensitive parsing paths.</p>
+                <p>CI runs backend tests, frontend build and Cypress checks, and focused regression coverage for security-sensitive parsing paths.</p>
               </article>
             </div>
           </section>
@@ -508,7 +502,6 @@ export default function AuthGate({ children }) {
               <article>
                 <h3>User guides</h3>
                 <a href="https://github.com/KrishnaTejaCheruku/jobops-tracker/blob/main/docs/product-guide.md">Product guide</a>
-                <a href="https://github.com/KrishnaTejaCheruku/jobops-tracker/blob/main/docs/browser-extension.md">Browser extension</a>
                 <a href="https://github.com/KrishnaTejaCheruku/jobops-tracker/blob/main/docs/csv-import-export.md">CSV import/export</a>
               </article>
               <article>
