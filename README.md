@@ -15,14 +15,12 @@ GitHub repository: [KrishnaTejaCheruku/jobops-tracker](https://github.com/Krishn
 - CV version tracking and application-to-CV association.
 - Dashboard analytics, pipeline breakdown, follow-up summaries, and responsive dashboard views.
 - CSV import/export with duplicate detection, update, skip, and error reporting.
-- Manual URL capture and browser-extension capture with OCR-assisted extraction.
-- Review-before-save capture workflow; OCR extraction does not automatically write to the database.
 - Light/dark theme support.
 - Docker Compose development and production files, Caddy reverse proxy, PostgreSQL migrations, backup/restore scripts, Kubernetes manifests, Helm chart, Ansible, and OpenTofu scaffolds.
 
 ## Architecture
 
-The repository contains a React/Vite frontend, Go/Gin API, PostgreSQL database, optional Python/FastAPI OCR service, Manifest V3 browser extension, Docker Compose runtime, Caddy reverse proxy, and optional Kubernetes/Helm/Ansible/OpenTofu deployment assets.
+The repository contains a React/Vite frontend, Go/Gin API, PostgreSQL database, Docker Compose runtime, Caddy reverse proxy, and optional Kubernetes/Helm/Ansible/OpenTofu deployment assets.
 
 See [Architecture](docs/architecture.md) for the component diagram and implementation details.
 
@@ -30,10 +28,8 @@ See [Architecture](docs/architecture.md) for the component diagram and implement
 
 - Frontend: React 19, Vite, Cypress.
 - Backend: Go, Gin, pgx, PostgreSQL.
-- Capture OCR service: FastAPI, PaddleOCR, Pillow.
-- Browser extension: Manifest V3, local scripts, Node test runner.
 - Infrastructure: Docker Compose, Caddy, Helm, Kubernetes manifests, Ansible, OpenTofu.
-- CI/CD: GitHub Actions for Go tests, frontend build/Cypress, extension validation, Docker builds, Helm lint/template, image publishing on tags, and manual VPS deploy workflow.
+- CI/CD: GitHub Actions for Go tests, frontend build/Cypress, Docker builds, Helm lint/template, image publishing on tags, and manual VPS deploy workflow.
 
 ## Quick Start
 
@@ -47,7 +43,6 @@ Open:
 ```text
 Frontend: http://localhost:5173
 Backend:  http://localhost:8000/health
-OCR:      http://localhost:8090/health
 ```
 
 Development OTP delivery defaults to log/debug mode. The frontend displays the development OTP returned by the API when `APP_ENV` is not `production`.
@@ -62,8 +57,6 @@ Core guides:
 - [Local development](docs/local-development.md)
 - [API reference](docs/api.md)
 - [Architecture](docs/architecture.md)
-- [Browser extension](docs/browser-extension.md)
-- [OCR capture service](docs/ocr-capture-service.md)
 - [Production deployment](docs/production-deployment.md)
 - [Backup and restore](docs/backup-restore.md)
 - [Security](docs/security.md)

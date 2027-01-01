@@ -5,7 +5,6 @@
 - Docker and Docker Compose.
 - Go matching `apps/backend/go.mod`.
 - Node.js compatible with the workflows, currently Node 24 in CI.
-- Python 3 for OCR syntax checks and local OCR development.
 
 ## Environment
 
@@ -35,7 +34,6 @@ Services:
 ```text
 Frontend: http://localhost:5173
 Backend:  http://localhost:8000
-OCR:      http://localhost:8090
 Postgres: localhost:5432
 ```
 
@@ -79,25 +77,3 @@ Start the local app stack, then run:
 ```bash
 npm --prefix apps/frontend run test:e2e
 ```
-
-## OCR Service
-
-Source lives in `apps/capture-ocr-service`.
-
-Syntax validation:
-
-```bash
-python3 -m compileall apps/capture-ocr-service/app
-```
-
-The Docker image installs the OCR dependencies from `apps/capture-ocr-service/requirements.txt`.
-
-## Browser Extension
-
-```bash
-npm --prefix apps/browser-extension test
-npm --prefix apps/browser-extension run validate
-npm --prefix apps/browser-extension run package
-```
-
-Load `apps/browser-extension/dist/chrome` as an unpacked Chrome extension after packaging.

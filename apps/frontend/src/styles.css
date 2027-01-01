@@ -1167,12 +1167,6 @@ textarea {
   box-shadow: 0 12px 26px rgba(111, 33, 79, 0.2);
 }
 
-.btn-capture {
-  background: linear-gradient(135deg, #2563eb, #7c3aed);
-  color: white;
-  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.24);
-}
-
 .btn-soft {
   background: var(--purple-soft);
   color: var(--purple);
@@ -1339,80 +1333,6 @@ td small {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.capture-panel-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  display: grid;
-  place-items: center;
-  padding: 24px;
-  overflow-y: auto;
-  background: rgba(23, 17, 31, 0.38);
-  backdrop-filter: blur(10px);
-}
-
-.capture-panel {
-  width: min(720px, 100%);
-  padding-bottom: 24px;
-}
-
-.capture-manual-form {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: end;
-  margin: 22px 24px 0;
-}
-
-.capture-panel-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 18px 24px 0;
-}
-
-.capture-panel-grid article {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--card-soft);
-  padding: 16px;
-}
-
-.capture-panel-grid h3 {
-  margin-bottom: 8px;
-}
-
-.capture-panel-grid p {
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.45;
-}
-
-
-
-.capture-extension-placeholder {
-  margin-top: 12px;
-  border: 1px dashed var(--border);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--card) 86%, var(--accent) 14%);
-  color: var(--text);
-  padding: 14px 16px;
-  font-size: 14px;
-  font-weight: 800;
-  text-align: center;
-}
-
-.capture-panel-error {
-  margin: 16px 24px 0;
-  border: 1px solid #fecaca;
-  border-radius: 8px;
-  background: var(--red-soft);
-  color: #991b1b;
-  padding: 12px 14px;
-  font-weight: 850;
 }
 
 .empty {
@@ -1735,16 +1655,6 @@ td small {
   .hero-actions .theme-toggle {
     width: 100%;
     justify-content: center;
-  }
-
-  .capture-manual-form,
-  .capture-panel-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .capture-panel-overlay {
-    align-items: start;
-    padding: 10px;
   }
 
   .summary-grid,
@@ -2258,11 +2168,6 @@ html[data-theme="dark"] .detail-block p {
 html[data-theme="dark"] .btn-primary {
   background: linear-gradient(135deg, #2563eb, #7c3aed);
   color: white;
-}
-
-html[data-theme="dark"] .btn-capture {
-  background: linear-gradient(135deg, #38bdf8, #8b5cf6);
-  color: #06111f;
 }
 
 html[data-theme="dark"] .btn-soft {

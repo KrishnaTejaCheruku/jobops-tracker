@@ -19,7 +19,7 @@ Use concise conventional-style messages when practical:
 ```text
 feat: complete landing page product sections
 docs: update production deployment guide
-fix: validate capture payload size
+fix: validate CSV import size
 ```
 
 ## Required Checks
@@ -31,9 +31,6 @@ go -C apps/backend fmt ./...
 go -C apps/backend test ./...
 npm --prefix apps/frontend run build
 npm --prefix apps/frontend run test:e2e
-npm --prefix apps/browser-extension test
-npm --prefix apps/browser-extension run validate
-python3 -m compileall apps/capture-ocr-service/app
 ```
 
 Docker and Helm changes should also be checked with:
@@ -52,7 +49,6 @@ Treat these as security-sensitive:
 - Authentication, OTP, session, cookie, CORS, and SMTP changes.
 - User ownership or authorization logic.
 - CSV import validation.
-- Capture/OCR request handling.
 - Production deployment, secrets, and backup/restore changes.
 
 Add focused tests and update [docs/security.md](docs/security.md) when behavior changes.

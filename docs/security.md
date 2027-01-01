@@ -45,21 +45,6 @@ Application validation covers:
 
 CSV import uses the same application validation before writing rows.
 
-## Capture And OCR
-
-The capture analyze endpoint:
-
-- Can be disabled with `CAPTURE_ANALYZE_ENABLED`.
-- Requires `application/json`.
-- Uses `http.MaxBytesReader` with `CAPTURE_MAX_BYTES`.
-- Forwards the request to the OCR service.
-- Returns normalized fields to the frontend.
-- Does not write applications to the database.
-
-The frontend requires user review before saving captured fields.
-
-The current OCR service reads request data in memory and returns extracted fields. The repository code does not persist screenshots to disk or database.
-
 ## Email Header Safety
 
 SMTP OTP delivery validates recipient addresses and sanitizes message headers. Regression tests cover CRLF/header injection cases.
@@ -75,7 +60,7 @@ Production Compose includes Caddy. The active Caddyfile:
 
 ## CI And Security Review
 
-CI runs Go formatting/tests, frontend build and Cypress, browser-extension tests/validation/package build, Docker image builds, and Helm lint/template. Recent CodeQL findings are covered by focused regression tests in backend and OCR parsing code.
+CI runs Go formatting/tests, frontend build and Cypress, Docker image builds, and Helm lint/template. Recent CodeQL findings are covered by focused regression tests in the backend.
 
 Use GitHub repository security features such as Dependabot alerts, secret scanning, push protection, and CodeQL/default code scanning where available.
 

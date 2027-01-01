@@ -19,8 +19,8 @@ Do not include production secrets, private keys, database dumps, SMTP credential
 
 ## Current Security Controls
 
-Verified controls are documented in [docs/security.md](docs/security.md). The project currently includes passwordless OTP authentication, HttpOnly session cookies, secure-cookie production support, user-scoped data access, input validation, protected application/CV/dashboard/CSV APIs, size-limited capture analysis, review-before-save OCR capture, Caddy HTTPS support, and CI checks.
+Verified controls are documented in [docs/security.md](docs/security.md). The project currently includes passwordless OTP authentication, HttpOnly session cookies, secure-cookie production support, user-scoped data access, input validation, protected application/CV/dashboard/CSV APIs, Caddy HTTPS support, and CI checks.
 
 ## Security Changes
 
-Security-sensitive changes should include focused tests and documentation updates. Recent CodeQL-driven remediations are covered by regression tests in the backend and OCR parsing code.
+Security-sensitive changes should include focused tests and documentation updates. Recent CodeQL-driven remediations are covered by regression tests in the backend.

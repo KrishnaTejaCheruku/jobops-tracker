@@ -5,7 +5,6 @@ import ApplicationDetailModal from "./components/ApplicationDetailModal";
 import ApplicationForm from "./components/ApplicationForm";
 import ApplicationsTable from "./components/ApplicationsTable";
 import AuthGate from "./components/AuthGate";
-import CaptureReviewModal from "./components/CaptureReviewModal";
 import CollapsibleCard from "./components/CollapsibleCard";
 import CSVDataPanel from "./components/CSVDataPanel";
 import CVVersionsPanel from "./components/CVVersionsPanel";
@@ -37,10 +36,6 @@ import {
 } from "./lib/api";
 
 import { getDateOnly, getFollowUpState } from "./lib/date";
-import {
-  buildManualCapturePayload,
-  parseCaptureFromLocation,
-} from "./lib/capture";
 
 function getUserDisplayName(user) {
   return String(user?.display_name || "").trim();
@@ -85,7 +80,6 @@ function DashboardSidebar({ user, onPipelineViewChange }) {
         <a href="#applications">Interviews</a>
         <a href="#cv-versions">CV Versions</a>
         <button type="button" onClick={() => onPipelineViewChange("analytics")}>Analytics</button>
-        <a href="#capture">Settings</a>
       </nav>
 
       <div className="dashboard-sidebar-user">
@@ -476,11 +470,6 @@ function AppContent({ user, onLogout, isLoggingOut }) {
 
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [capturePayload, setCapturePayload] = useState(null);
-  const [captureError, setCaptureError] = useState("");
-  const [captureLoading, setCaptureLoading] = useState(false);
-  const [capturePanelOpen, setCapturePanelOpen] = useState(false);
-  const [manualCaptureURL, setManualCaptureURL] = useState("");
 
   const isEditing = editingId !== null;
 
@@ -619,22 +608,6 @@ function AppContent({ user, onLogout, isLoggingOut }) {
     refreshAnalytics();
   }, []);
 
-  useEffect(() => {
-    try {
-      const parsedPayload = parseCaptureFromLocation(window.location);
-
-      if (parsedPayload) {
-        setCapturePayload(parsedPayload);
-        setCaptureError("");
-        window.history.replaceState({}, "", "/");
-      }
-    } catch (err) {
-      setCaptureError(err.message);
-      setCapturePanelOpen(true);
-      window.history.replaceState({}, "", "/");
-    }
-  }, []);
-
   function toggleTheme() {
     setTheme((current) => (current === "dark" ? "light" : "dark"));
   }
@@ -771,64 +744,6 @@ function AppContent({ user, onLogout, isLoggingOut }) {
     setFieldErrors({});
     setMessage("");
     setError("");
-  }
-
-  function openCapturePanel() {
-    setCapturePanelOpen(true);
-    setCaptureError("");
-    setMessage("");
-    setError("");
-  }
-
-  function closeCapturePanel() {
-    setCapturePanelOpen(false);
-    setManualCaptureURL("");
-  }
-
-  function openManualCapture(event) {
-    event.preventDefault();
-    const payload = buildManualCapturePayload(manualCaptureURL);
-
-    setCapturePayload(payload);
-    setCapturePanelOpen(false);
-    setManualCaptureURL("");
-    setCaptureError("");
-  }
-
-  function scrollToCSVImport() {
-    closeCapturePanel();
-    document.querySelector(".csv-card, .cv-card")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }
-
-  async function saveCapturedApplication(payload) {
-    setCaptureLoading(true);
-    setCaptureError("");
-    setMessage("");
-    setError("");
-
-    try {
-      await createApplication({
-        ...payload,
-        cv_version_id: Number(payload.cv_version_id) || 0,
-      });
-
-      const firstPage = {
-        ...pagination,
-        page: 1,
-      };
-
-      setCapturePayload(null);
-      setPagination(firstPage);
-      setMessage("Captured job saved successfully.");
-      await refreshDashboardData(filters, firstPage, sort);
-    } catch (err) {
-      setCaptureError(err.message);
-    } finally {
-      setCaptureLoading(false);
-    }
   }
 
   async function submitApplication(event) {
@@ -1012,9 +927,6 @@ function AppContent({ user, onLogout, isLoggingOut }) {
           </label>
 
           <div className="dashboard-top-actions">
-            <button type="button" className="btn btn-capture" onClick={openCapturePanel}>
-              Capture Job
-            </button>
             <button
               type="button"
               className="btn btn-primary"
@@ -1188,84 +1100,6 @@ function AppContent({ user, onLogout, isLoggingOut }) {
         history={statusHistory}
         loading={historyLoading}
         onClose={closeHistory}
-      />
-
-      {capturePanelOpen && (
-        <section className="capture-panel-overlay" onClick={closeCapturePanel}>
-          <div
-            className="capture-panel card"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="card-header">
-              <div>
-                <p className="section-kicker">Capture job</p>
-                <h2>Add a role from another page</h2>
-                <p className="muted">
-                  Start with a URL, import CSV data, or use the browser extension
-                  to capture the visible job page with OCR.
-                </p>
-              </div>
-
-              <button
-                type="button"
-                className="btn btn-soft btn-small"
-                onClick={closeCapturePanel}
-              >
-                Close
-              </button>
-            </div>
-
-            <form className="capture-manual-form" onSubmit={openManualCapture}>
-              <label>
-                Paste job URL manually
-                <input
-                  type="url"
-                  value={manualCaptureURL}
-                  onChange={(event) => setManualCaptureURL(event.target.value)}
-                  placeholder="https://company.example/jobs/devops-engineer"
-                  required
-                />
-              </label>
-
-              <button type="submit" className="btn btn-primary">
-                Review job
-              </button>
-            </form>
-
-            <div className="capture-panel-grid">
-              <article>
-                <h3>Import CSV</h3>
-                <p>Use the existing import/export panel for bulk application data.</p>
-                <button type="button" className="btn btn-soft" onClick={scrollToCSVImport}>
-                  Open CSV import
-                </button>
-              </article>
-
-              <article>
-                <h3>Browser extension</h3>
-                <p>
-                  Load the Chrome extension from <strong>apps/browser-extension</strong>.
-                  It captures the visible job page, analyzes it with OCR, and opens
-                  JobOps with a reviewable capture payload.
-                </p>
-                <div className="capture-extension-placeholder">
-                  Set app URL to https://jobops.me and API URL to https://jobops.me/api
-                </div>
-              </article>
-            </div>
-
-            {captureError && <div className="capture-panel-error">{captureError}</div>}
-          </div>
-        </section>
-      )}
-
-      <CaptureReviewModal
-        initialPayload={capturePayload}
-        cvVersions={cvVersions}
-        loading={captureLoading}
-        error={captureError}
-        onClose={() => setCapturePayload(null)}
-        onSave={saveCapturedApplication}
       />
     </main>
   );
